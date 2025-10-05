@@ -22,6 +22,7 @@ const quizQuestions = [
     {
         question: "Which language not used in frontend?",
         options: ["TypeScript", "Redux", "JavaScript", "C++"],
+        answer:"C++"
     }
 ]
 
@@ -31,6 +32,7 @@ const options = document.getElementById('options')
 const nextButton = document.getElementById('next-btn')
 const result = document.getElementById('result')
 const score = document.getElementById('score')
+const restartButton = document.getElementById('restart-btn')
 
 // console(result)
 
@@ -100,8 +102,17 @@ nextButton.addEventListener('click',()=>{
         document.getElementById('question-box').classList.add('hide')
         nextButton.classList.add('hide')
         result.classList.remove('hide')
-        score.innerText = `${quizScore}/${quizQuestions.length}`
+        score.innerText = `Your Score${quizScore}/${quizQuestions.length}`
 }
+
+restartButton.addEventListener('click', () => {
+    currentQuestion = 0
+    quizScore = 0
+    result.classList.add('hide')             // hide result box
+    document.getElementById('question-box').classList.remove('hide') 
+    nextButton.classList.remove('hide')      // show next button again
+    displayQuestion()                        // load first question
+})
 
     displayQuestion()
 
